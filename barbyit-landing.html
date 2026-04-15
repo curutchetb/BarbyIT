@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BarbyIT — Bárbara | Analista en Sistemas & Dev</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Unbounded:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --pink: #FF1493;
+    --pink-light: #FF69B4;
+    --pink-glow: rgba(255,20,147,0.35);
+    --cyan: #00F5FF;
+    --cyan-glow: rgba(0,245,255,0.3);
+    --dark: #050d14;
+    --dark2: #0a1628;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(255,20,147,0.25);
+    --text: #f0f4ff;
+    --text-muted: #8a9bbb;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── GRID BG ── */
+  body::before {
+    content:'';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,245,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,255,.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    display: flex; align-items:center; justify-content:space-between;
+    padding: 1.1rem 5vw;
+    background: rgba(5,13,20,0.75);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--pink) 40%, var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a {
+    text-decoration:none; color: var(--text-muted);
+    font-size:.875rem; font-weight:500; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--pink-light); }
+  .nav-cta {
+    padding: .55rem 1.4rem;
+    background: linear-gradient(135deg,var(--pink),#c2007d);
+    color:#fff; border:none; border-radius:8px;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:.875rem;
+    cursor:pointer; transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 0 18px var(--pink-glow);
+    text-decoration:none;
+  }
+  .nav-cta:hover { transform:translateY(-2px); box-shadow:0 0 32px var(--pink-glow); }
+
+  /* ── SECTIONS WRAPPER ── */
+  section { position:relative; z-index:1; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    text-align:center;
+    padding: 6rem 2rem 4rem;
+  }
+
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:.5rem;
+    padding:.4rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius:999px;
+    font-size:.78rem; font-weight:600; letter-spacing:.08em;
+    color: var(--pink-light);
+    background: rgba(255,20,147,.08);
+    margin-bottom: 2.2rem;
+    animation: fadeUp .7s ease both;
+  }
+  .dot { width:7px;height:7px;border-radius:50%;background:var(--pink);
+         box-shadow:0 0 8px var(--pink); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  .hero h1 {
+    font-family:'Unbounded',sans-serif;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight:900;
+    line-height:1.05;
+    letter-spacing:-0.03em;
+    animation: fadeUp .8s .1s ease both;
+  }
+  .hero h1 span.pink {
+    background: linear-gradient(135deg,var(--pink) 30%,var(--pink-light));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    filter: drop-shadow(0 0 24px var(--pink-glow));
+  }
+  .hero h1 span.cyan {
+    background: linear-gradient(135deg,var(--cyan),#00b3d4);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    filter: drop-shadow(0 0 18px var(--cyan-glow));
+  }
+
+  .hero-sub {
+    max-width:640px; margin:1.6rem auto 0;
+    font-size:1.125rem; line-height:1.7;
+    color:var(--text-muted);
+    animation: fadeUp .8s .2s ease both;
+  }
+
+  .hero-buttons {
+    display:flex; flex-wrap:wrap; gap:1rem;
+    justify-content:center; margin-top:2.4rem;
+    animation: fadeUp .8s .3s ease both;
+  }
+
+  /* Glassmorphism button */
+  .btn-glass {
+    padding:.85rem 2.2rem;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.18);
+    backdrop-filter: blur(12px);
+    color:#fff; border-radius:12px;
+    font-family:'Space Grotesk',sans-serif; font-weight:600;
+    font-size:1rem; cursor:pointer; text-decoration:none;
+    transition: all .25s;
+  }
+  .btn-glass:hover {
+    background: rgba(255,20,147,.18);
+    border-color:var(--pink);
+    box-shadow:0 0 24px var(--pink-glow);
+    transform:translateY(-2px);
+  }
+  .btn-primary {
+    padding:.85rem 2.2rem;
+    background: linear-gradient(135deg,var(--pink),#c2007d);
+    color:#fff; border:none; border-radius:12px;
+    font-family:'Space Grotesk',sans-serif; font-weight:700;
+    font-size:1rem; cursor:pointer; text-decoration:none;
+    transition: all .25s;
+    box-shadow:0 0 28px var(--pink-glow);
+  }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 0 48px var(--pink-glow); }
+
+  /* ── FLOATING ORBS ── */
+  .orb {
+    position:absolute; border-radius:50%;
+    filter:blur(90px); pointer-events:none; z-index:0;
+  }
+  .orb-1 { width:500px;height:500px;
+    background:radial-gradient(circle,rgba(255,20,147,.18),transparent 70%);
+    top:-100px; left:-100px; }
+  .orb-2 { width:400px;height:400px;
+    background:radial-gradient(circle,rgba(0,245,255,.12),transparent 70%);
+    top:100px; right:-80px; }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 6rem 5vw;
+    display:grid; grid-template-columns:1fr 1fr; gap:4rem;
+    align-items:center; max-width:1200px; margin:auto;
+  }
+  .about-text h2 {
+    font-family:'Unbounded',sans-serif;
+    font-size:clamp(1.8rem,3vw,2.6rem); font-weight:900;
+    line-height:1.2; margin-bottom:1.4rem;
+  }
+  .about-text p {
+    color:var(--text-muted); line-height:1.8; margin-bottom:1rem; font-size:1rem;
+  }
+  .highlight { color:var(--pink-light); font-weight:600; }
+  .highlight-cyan { color:var(--cyan); font-weight:600; }
+
+  .timeline {
+    display:flex; flex-direction:column; gap:1.2rem;
+  }
+  .tl-item {
+    display:flex; gap:1.2rem; align-items:flex-start;
+    padding:1.1rem 1.4rem;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    transition: border-color .25s, box-shadow .25s;
+  }
+  .tl-item:hover {
+    border-color:var(--pink);
+    box-shadow:0 0 24px rgba(255,20,147,.12);
+  }
+  .tl-dot {
+    width:10px;height:10px;border-radius:50%;
+    background:var(--pink);
+    box-shadow:0 0 10px var(--pink);
+    flex-shrink:0; margin-top:5px;
+  }
+  .tl-content strong { display:block; font-weight:700; color:#fff; margin-bottom:.2rem; }
+  .tl-content span { font-size:.82rem; color:var(--text-muted); }
+
+  /* ── TECH STACK ── */
+  .stack-section {
+    padding:5rem 5vw;
+    max-width:1200px; margin:auto;
+  }
+  .section-title {
+    font-family:'Unbounded',sans-serif;
+    font-size:clamp(1.6rem,2.5vw,2.2rem);
+    font-weight:900; text-align:center; margin-bottom:.6rem;
+  }
+  .section-sub {
+    text-align:center; color:var(--text-muted);
+    margin-bottom:3rem; font-size:.95rem;
+  }
+
+  .stack-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill,minmax(160px,1fr));
+    gap:1rem;
+  }
+  .stack-card {
+    padding:1.4rem 1rem;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    text-align:center;
+    transition: all .25s;
+    cursor:default;
+  }
+  .stack-card:hover {
+    border-color:var(--pink);
+    box-shadow:0 0 28px var(--pink-glow);
+    transform:translateY(-4px);
+    background:rgba(255,20,147,.06);
+  }
+  .stack-icon { font-size:2rem; margin-bottom:.6rem; display:block; }
+  .stack-name { font-size:.85rem; font-weight:700; color:#fff; }
+  .stack-cat { font-size:.72rem; color:var(--text-muted); margin-top:.2rem; }
+  .stack-bar {
+    width:100%; height:3px; background:rgba(255,255,255,.08);
+    border-radius:999px; margin-top:.9rem; overflow:hidden;
+  }
+  .stack-fill {
+    height:100%; border-radius:999px;
+    background:linear-gradient(90deg,var(--pink),var(--cyan));
+    box-shadow:0 0 8px var(--pink-glow);
+    transition: width 1.2s ease;
+  }
+
+  /* ── TERMINAL ── */
+  .terminal-section {
+    padding:4rem 5vw;
+    max-width:820px; margin:auto;
+  }
+  .terminal {
+    background:#0d0c1a;
+    border: 1.5px solid var(--pink);
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 0 60px rgba(255,20,147,.2), 0 0 120px rgba(255,20,147,.06);
+  }
+  .term-header {
+    display:flex; align-items:center; gap:.7rem;
+    padding:.85rem 1.4rem;
+    background:rgba(255,20,147,.08);
+    border-bottom:1px solid var(--border);
+  }
+  .term-dot { width:12px;height:12px;border-radius:50%; }
+  .term-dot.r { background:#ff5f57; }
+  .term-dot.y { background:#febc2e; }
+  .term-dot.g { background:#28c840; }
+  .term-title {
+    flex:1; text-align:center;
+    font-family:'JetBrains Mono',monospace; font-size:.8rem;
+    color:var(--pink-light);
+  }
+  .term-body {
+    padding:1.6rem 1.8rem;
+    font-family:'JetBrains Mono',monospace; font-size:.85rem;
+    line-height:2;
+    min-height:260px;
+  }
+  .term-line { display:block; }
+  .term-prompt { color:var(--pink); }
+  .term-cmd { color:var(--cyan); }
+  .term-output { color:#b0c4de; margin-left:1.5rem; }
+  .term-green { color:#4ecca3; }
+  .term-yellow { color:#f9e05c; }
+  .cursor {
+    display:inline-block; width:9px; height:1em;
+    background:var(--pink); margin-left:2px;
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1}50%{opacity:0} }
+
+  /* ── SERVICES ── */
+  .services-section {
+    padding:5rem 5vw;
+    max-width:1200px; margin:auto;
+  }
+  .services-grid {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.4rem;
+  }
+  .service-card {
+    padding:2rem 1.8rem;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    position:relative; overflow:hidden;
+    transition: all .3s;
+  }
+  .service-card::before {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(135deg,rgba(255,20,147,.06),transparent);
+    opacity:0; transition:opacity .3s;
+  }
+  .service-card:hover { border-color:var(--pink); box-shadow:0 0 40px var(--pink-glow); transform:translateY(-4px); }
+  .service-card:hover::before { opacity:1; }
+  .service-emoji { font-size:2.2rem; margin-bottom:1rem; display:block; }
+  .service-card h3 { font-size:1.15rem; font-weight:700; margin-bottom:.6rem; color:#fff; }
+  .service-card p { color:var(--text-muted); font-size:.9rem; line-height:1.7; }
+
+  /* ── LANGUAGES ── */
+  .lang-section {
+    padding:4rem 5vw;
+    max-width:900px; margin:auto;
+  }
+  .lang-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1rem; }
+  .lang-card {
+    padding:1.4rem;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    transition: all .25s;
+  }
+  .lang-card:hover { border-color:var(--cyan); box-shadow:0 0 24px var(--cyan-glow); }
+  .lang-flag { font-size:1.8rem; margin-bottom:.6rem; }
+  .lang-name { font-weight:700; color:#fff; }
+  .lang-level {
+    display:inline-block; margin-top:.4rem;
+    padding:.2rem .7rem;
+    border-radius:999px; font-size:.73rem; font-weight:700;
+    background:rgba(0,245,255,.1); border:1px solid rgba(0,245,255,.3);
+    color:var(--cyan);
+  }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    padding:6rem 5vw;
+    max-width:700px; margin:auto; text-align:center;
+  }
+  .contact-card {
+    padding:3rem 2.5rem;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:24px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 80px rgba(255,20,147,.08);
+  }
+  .contact-card h2 {
+    font-family:'Unbounded',sans-serif; font-size:1.8rem; font-weight:900;
+    margin-bottom:.8rem;
+  }
+  .contact-card p { color:var(--text-muted); margin-bottom:2rem; line-height:1.7; }
+  .contact-links { display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; }
+  .contact-link {
+    display:flex; align-items:center; gap:.6rem;
+    padding:.7rem 1.5rem;
+    background:rgba(255,255,255,.05);
+    border:1px solid var(--border);
+    border-radius:10px;
+    color:var(--text); text-decoration:none; font-size:.9rem; font-weight:600;
+    transition:all .25s;
+  }
+  .contact-link:hover {
+    border-color:var(--pink); color:var(--pink-light);
+    box-shadow:0 0 20px var(--pink-glow); transform:translateY(-2px);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align:center; padding:2.5rem 2rem;
+    border-top:1px solid rgba(255,255,255,.06);
+    color:var(--text-muted); font-size:.82rem;
+  }
+  footer span { color:var(--pink); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(28px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .reveal {
+    opacity:0; transform:translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .revealed { opacity:1; transform:translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:768px) {
+    .about { grid-template-columns:1fr; gap:2.5rem; }
+    .nav-links { display:none; }
+    .hero h1 { font-size:2.6rem; }
+  }
+
+  /* ── COMMAND BOX ── */
+  .cmd-section {
+    padding:3rem 5vw;
+    max-width:820px; margin:auto;
+  }
+  .cmd-box {
+    background:rgba(0,0,0,.5);
+    border:1px dashed rgba(255,20,147,.4);
+    border-radius:14px; padding:1.6rem 2rem;
+  }
+  .cmd-box h3 {
+    font-family:'JetBrains Mono',monospace;
+    font-size:.85rem; color:var(--text-muted);
+    margin-bottom:1rem; text-transform:uppercase; letter-spacing:.1em;
+  }
+  .cmd-line {
+    display:flex; align-items:center; gap:.8rem;
+    padding:.8rem 1.2rem;
+    background:rgba(255,20,147,.06);
+    border:1px solid rgba(255,20,147,.2);
+    border-radius:10px; margin-bottom:.6rem;
+  }
+  .cmd-line code {
+    font-family:'JetBrains Mono',monospace;
+    font-size:.9rem; color:var(--cyan);
+  }
+  .cmd-copy {
+    margin-left:auto; padding:.3rem .8rem;
+    background:rgba(255,20,147,.15); border:1px solid var(--pink);
+    border-radius:6px; color:var(--pink);
+    font-size:.75rem; font-weight:700; cursor:pointer;
+    transition:all .2s;
+  }
+  .cmd-copy:hover { background:var(--pink); color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">BarbyIT 💻</div>
+  <ul class="nav-links">
+    <li><a href="#about">Sobre mí</a></li>
+    <li><a href="#stack">Tech Stack</a></li>
+    <li><a href="#services">Servicios</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">✉️ Contactar</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="hero-badge">
+    <span class="dot"></span>
+    Disponible para proyectos freelance
+  </div>
+
+  <h1>
+    <span class="pink">Bárbara</span><br/>
+    <span class="cyan">Analista IT</span><br/>
+    &amp; Dev
+  </h1>
+
+  <p class="hero-sub">
+    Analista en Sistemas · Especialista <strong>Guidewire ClaimCenter</strong> · Multilingüe 🇦🇷🇺🇸🇧🇷<br/>
+    Transformando procesos con tecnología, elegancia y un toque rosa.
+  </p>
+
+  <div class="hero-buttons">
+    <a href="#stack" class="btn-glass">🔧 Ver Stack</a>
+    <a href="#contact" class="btn-primary">✨ Trabajemos juntos</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="padding:2rem 0;">
+  <div class="about reveal">
+    <div class="about-text">
+      <h2>Hola, soy <span style="background:linear-gradient(135deg,var(--pink),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Bárbara</span> 👋</h2>
+      <p>
+        <span class="highlight">Analista en Sistemas</span> recibida en 2021, con experiencia en proyectos enterprise de gran escala. Actualmente especializada en <span class="highlight-cyan">Guidewire ClaimCenter</span> para Brasil en SBI Technology.
+      </p>
+      <p>
+        También <span class="highlight">auxiliar bilingüe de inglés</span> (C1), con portugués B1 y español como lengua materna. La comunicación es mi superpoder extra.
+      </p>
+      <p>
+        Antes de IT, 4 años y medio en <span class="highlight">Intertek</span> como administrativa, usando inglés con clientes internacionales. Esa base me da una perspectiva única: entiendo el negocio <em>y</em> el código.
+      </p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <strong>SBI Technology — Guidewire</strong>
+          <span>2022 – Presente · ClaimCenter para Brasil 🇧🇷</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--cyan);box-shadow:0 0 10px var(--cyan);"></div>
+        <div class="tl-content">
+          <strong>Neoris</strong>
+          <span>2021 – 2022 · Análisis y desarrollo de sistemas</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:#a78bfa;box-shadow:0 0 10px #a78bfa;"></div>
+        <div class="tl-content">
+          <strong>Intertek</strong>
+          <span>2015 – 2019 · Administrativa & cliente internacional</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:#f9e05c;box-shadow:0 0 10px #f9e05c;"></div>
+        <div class="tl-content">
+          <strong>Analista en Sistemas — Recibida</strong>
+          <span>2021 · + Auxiliar Bilingüe de Inglés (C1)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section id="stack" class="stack-section reveal">
+  <div class="section-title">Tech <span style="color:var(--pink)">Stack</span> 🛠️</div>
+  <p class="section-sub">Herramientas y tecnologías que uso en el día a día</p>
+  <div class="stack-grid">
+    <div class="stack-card">
+      <span class="stack-icon">⚙️</span>
+      <div class="stack-name">Guidewire</div>
+      <div class="stack-cat">ClaimCenter / Insurance</div>
+      <div class="stack-bar"><div class="stack-fill" style="width:90%"></div></div>
+    </div>
+    <div class="stack-card">
+      <span class="stack-icon">☕</span>
+      <div class="stack-name">Java / Gosu</div>
+      <div class="stack-cat">Backend</div>
+      <div class="stack-bar"><div class="stack-fill" style="width:80%"></div></div>
+    </div>
+    <div class="stack-card">
+      <span class="stack-icon">🗄️</span>
+      <div class="stack-name">SQL</div>
+      <div class="stack-cat">Bases de datos</div>
+      <div class="stack-bar"><div class="stack-fill" style="width:85%"></div></div>
+    </div>
+    <div class="stack-card">
+      <span class="stack-icon">🌐</span>
+      <div class="stack-name">Astro</div>
+      <div class="stack-cat">Web / JAMstack</div>
+      <div class="stack-bar"><div class="stack-fill" style="width:72%"></div></div>
+    </div>
+    <div class="stack-card">
+      <span class="stack-icon">🎨</span>
+      <div class="stack-name">Tailwind CSS</div>
+      <div class="stack-cat">Frontend</div>
+      <div class="stack-bar"><div class="stack-fill" style="width:78%"></div></div>
+    </div>
+    <div class="stack-card">
+      <span class="stack-icon">🔀</span>
+      <div class="stack-name">Git</div>
+      <div class="stack-cat">Control de versiones</div>
+      <div class="stack-bar"><div class="stack-fill" style="width:82%"></div></div>
+    </div>
+    <div class="stack-card">
+      <span class="stack-icon">📋</span>
+      <div class="stack-name">Jira / Agile</div>
+      <div class="stack-cat">Gestión de proyectos</div>
+      <div class="stack-bar"><div class="stack-fill" style="width:88%"></div></div>
+    </div>
+    <div class="stack-card">
+      <span class="stack-icon">🤖</span>
+      <div class="stack-name">AI Tools</div>
+      <div class="stack-cat">Claude · Cursor</div>
+      <div class="stack-bar"><div class="stack-fill" style="width:75%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TERMINAL -->
+<section id="terminal" class="terminal-section reveal">
+  <div class="section-title" style="text-align:center;margin-bottom:1rem;">
+    <span style="color:var(--pink)">$</span> Terminal <span style="color:var(--cyan)">BarbyIT</span>
+  </div>
+  <p class="section-sub">Porque el código también puede ser rosa 💅</p>
+  <div class="terminal">
+    <div class="term-header">
+      <div class="term-dot r"></div>
+      <div class="term-dot y"></div>
+      <div class="term-dot g"></div>
+      <div class="term-title">barbyit@guidewire ~ bash</div>
+    </div>
+    <div class="term-body">
+      <span class="term-line">
+        <span class="term-prompt">barbyit@dev</span><span style="color:#666">:</span><span style="color:var(--cyan)">~</span><span style="color:#666">$</span>
+        <span class="term-cmd"> whoami</span>
+      </span>
+      <span class="term-line term-output">Bárbara · Analista IT · Guidewire Specialist · Bilingüe C1 🌸</span>
+      <br/>
+      <span class="term-line">
+        <span class="term-prompt">barbyit@dev</span><span style="color:#666">:</span><span style="color:var(--cyan)">~</span><span style="color:#666">$</span>
+        <span class="term-cmd"> cat skills.json</span>
+      </span>
+      <span class="term-line term-output">{ <span class="term-yellow">"core"</span>: <span style="color:var(--pink-light)">"Guidewire ClaimCenter"</span>,</span>
+      <span class="term-line term-output">&nbsp;&nbsp;<span class="term-yellow">"languages"</span>: <span style="color:var(--pink-light)">["ES-native","EN-C1","PT-B1"]</span>,</span>
+      <span class="term-line term-output">&nbsp;&nbsp;<span class="term-yellow">"years_xp"</span>: <span class="term-green">8</span>,</span>
+      <span class="term-line term-output">&nbsp;&nbsp;<span class="term-yellow">"vibe"</span>: <span style="color:var(--pink-light)">"barbiecore meets enterprise IT"</span> }</span>
+      <br/>
+      <span class="term-line">
+        <span class="term-prompt">barbyit@dev</span><span style="color:#666">:</span><span style="color:var(--cyan)">~</span><span style="color:#666">$</span>
+        <span class="term-cmd"> npm create astro@latest barbyit-landing</span>
+      </span>
+      <span class="term-line term-output"><span class="term-green">✔</span> Template: <span class="term-yellow">minimal</span></span>
+      <span class="term-line term-output"><span class="term-green">✔</span> Install dependencies: <span class="term-yellow">yes</span></span>
+      <span class="term-line term-output"><span class="term-green">✔</span> Initialize git repo: <span class="term-yellow">yes</span></span>
+      <span class="term-line term-output"><span class="term-green">🎀 Listo!</span> <span style="color:#fff">cd barbyit-landing && npm run dev</span></span>
+      <br/>
+      <span class="term-line">
+        <span class="term-prompt">barbyit@dev</span><span style="color:#666">:</span><span style="color:var(--cyan)">~/barbyit-landing</span><span style="color:#666">$</span>
+        <span class="cursor"></span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ASTRO INIT COMMAND -->
+<section class="cmd-section reveal">
+  <div class="cmd-box">
+    <h3>📦 Inicializar proyecto Astro en tu terminal</h3>
+    <div class="cmd-line">
+      <code>npm create astro@latest barbyit-landing -- --template minimal</code>
+      <button class="cmd-copy" onclick="copyCmd(this,'npm create astro@latest barbyit-landing -- --template minimal')">Copiar</button>
+    </div>
+    <div class="cmd-line">
+      <code>cd barbyit-landing && npx astro add tailwind</code>
+      <button class="cmd-copy" onclick="copyCmd(this,'cd barbyit-landing && npx astro add tailwind')">Copiar</button>
+    </div>
+    <div class="cmd-line">
+      <code>npm run dev</code>
+      <button class="cmd-copy" onclick="copyCmd(this,'npm run dev')">Copiar</button>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services-section reveal">
+  <div class="section-title">¿Qué puedo hacer <span style="color:var(--pink)">por vos</span>? 💼</div>
+  <p class="section-sub">Servicios que combinen mi background técnico y comunicacional</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-emoji">⚙️</span>
+      <h3>Consultoría Guidewire</h3>
+      <p>Configuración, customización y soporte en ClaimCenter / PolicyCenter. Experiencia en proyectos enterprise para mercado LAM.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-emoji">🌐</span>
+      <h3>Desarrollo Web</h3>
+      <p>Landing pages y sitios con Astro + Tailwind. Rápidos, responsive y con esa estética que diferencia tu marca online.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-emoji">🔍</span>
+      <h3>Análisis de Sistemas</h3>
+      <p>Relevamiento de requerimientos, documentación técnica y funcional, y conexión entre negocio y desarrollo.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-emoji">🌍</span>
+      <h3>Soporte Técnico Bilingüe</h3>
+      <p>Comunicación técnica en inglés (C1) y portugués (B1) con clientes y equipos internacionales.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-emoji">🤖</span>
+      <h3>Automatización con IA</h3>
+      <p>Integración de herramientas de IA en flujos de trabajo. Uso de Claude, Cursor y otros para productividad 10x.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-emoji">📋</span>
+      <h3>Testing & QA</h3>
+      <p>Testing funcional, regresión y documentación de casos. Base sólida desde proyectos enterprise de seguros.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section class="lang-section reveal">
+  <div class="section-title" style="text-align:center;margin-bottom:.5rem;">Idiomas <span style="color:var(--cyan)">🌎</span></div>
+  <p class="section-sub">La comunicación también es una skill técnica</p>
+  <div class="lang-grid">
+    <div class="lang-card">
+      <div class="lang-flag">🇦🇷</div>
+      <div class="lang-name">Español</div>
+      <span class="lang-level" style="background:rgba(255,20,147,.1);border-color:var(--pink);color:var(--pink-light);">Lengua materna</span>
+    </div>
+    <div class="lang-card">
+      <div class="lang-flag">🇺🇸</div>
+      <div class="lang-name">Inglés</div>
+      <span class="lang-level">C1 — Avanzado</span>
+    </div>
+    <div class="lang-card">
+      <div class="lang-flag">🇧🇷</div>
+      <div class="lang-name">Português</div>
+      <span class="lang-level" style="background:rgba(0,245,255,.08);border-color:rgba(0,245,255,.4);color:#7df9ea;">B1 — Intermediário</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section reveal">
+  <div class="contact-card">
+    <h2>¿Hablamos? <span style="color:var(--pink)">💌</span></h2>
+    <p>Estoy abierta a proyectos freelance, consultoría Guidewire, colaboraciones y oportunidades de trabajo remote o híbrido. ¡Escribime!</p>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/barbaracurutchet" target="_blank" class="contact-link">💼 LinkedIn</a>
+      <a href="https://github.com/curutchetb/BarbyIT" target="_blank" class="contact-link">🐙 GitHub</a>
+      <a href="mailto:Curutchetb@gmail.com" class="contact-link">✉️ Curutchetb@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Hecho con <span>♥</span> y mucho <span>rosa</span> por <strong>BarbyIT</strong> · Bárbara, Analista en Sistemas 💅
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) e.target.classList.add('revealed');
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Copy command
+function copyCmd(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copiado!';
+    btn.style.background = 'var(--pink)';
+    btn.style.color = '#fff';
+    setTimeout(() => { btn.textContent = 'Copiar'; btn.style.background=''; btn.style.color=''; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
